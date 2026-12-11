@@ -54,10 +54,9 @@ jobs:
       env:
         PYTHON_VERSION: ${{ matrix.python-version }}
     - run: pipenv graph
-    - run: echo "TOP_LEVEL=$(find . -maxdepth 2 -name __init__.py | cut -d/ -f2 | head -1)" >> "$GITHUB_ENV"
-    - run: pipenv run pytest --cov="$TOP_LEVEL"
+    - run: pipenv run pytest --cov="$(cat *.egg-info/top_level.txt)"
         --cov-report=term-missing --cov-fail-under=100
-    - run: pipenv run pylint "$TOP_LEVEL"
+    - run: pipenv run pylint "$(cat *.egg-info/top_level.txt)"
     # workaround pylint reporting:
     # > E0401: Unable to import 'ical2vdir' (import-error)
     # pyproject.toml broken?
@@ -71,4 +70,4 @@ jobs:
     # > tests/resources/__init__.py:1:0: F0010: error while code parsing: Unable to load file tests/resources/__init__.py:
     # > [Errno 2] No such file or directory: 'tests/resources/__init__.py' (parse-error)
     - run: pipenv run pylint --disable=parse-error tests/*
-    - run: pipenv run mypy "$TOP_LEVEL" tests
+    - run: pipenv run mypy "$(cat *.egg-info/top_level.txt)" tests
