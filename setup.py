@@ -80,6 +80,5 @@ setuptools.setup(
         # https://github.com/python-telegram-bot/python-telegram-bot/pull/2687
         "python-telegram-bot>=13.0,<20.0"
     ],
-    setup_requires=["setuptools_scm"],
     tests_require=["pytest"],
 )
